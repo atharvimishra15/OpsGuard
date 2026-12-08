@@ -1,0 +1,41 @@
+services:
+  opsguard-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: opsguard-container
+    ports:
+      - "5000:5000"
+    networks:
+      - opsguard-network
+    restart: unless-stopped
+
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: opsguard-prometheus
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    networks:
+      - opsguard-network
+    depends_on:
+      - opsguard-app
+
+  cadvisor:
+    image: gcr.io/cadvisor/cadvisor:v0.49.1
+    container_name: opsguard-cadvisor
+    ports:
+      - "8081:8080"
+    volumes:
+      - /:/rootfs:ro
+      - /var/run:/var/run:ro
+      - /sys:/sys:ro
+      - /var/lib/docker/:/var/lib/docker:ro
+    networks:
+      - opsguard-network
+
+networks:
+  opsguard-network:
+    name: opsguard-network
+    external: false

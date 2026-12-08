@@ -12,6 +12,10 @@ venv/
 .coverage
 htmlcov/
 
+# Runtime logs
+logs/*.log
+deployment/.stable-image
+
 # IDE
 .vscode/
 
