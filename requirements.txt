@@ -1,3 +1,6 @@
 Flask
 prometheus-client
 pytest
+scikit-learn
+numpy
+pandas
